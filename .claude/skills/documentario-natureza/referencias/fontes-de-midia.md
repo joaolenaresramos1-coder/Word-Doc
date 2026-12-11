@@ -9,7 +9,7 @@ Situação testada no servidor na nuvem em **11/12/2026**. Atualize esta tabela 
 | **NASA Image and Video Library** | Terra vista do espaço, satélite, furacões, auroras, queimadas | domínio público | funciona | `--fontes nasa` |
 | **NASA SVS** | visualizações científicas: correntes, vapor d'água, nuvens, gelo, globo girando | domínio público (dar crédito) | funciona | `--fontes svs`, depois `--detalhar-svs ID` para os arquivos |
 | **Wikimedia Commons** | fotos e vídeos de espécies, lugares, ciência, mapas | CC BY / CC BY-SA / domínio público (crédito obrigatório) | **instável**: o servidor na nuvem às vezes leva bloqueio por excesso de acesso (erro 429). O script espera e tenta de novo | `--fontes wikimedia` |
-| **iNaturalist** | fotos de espécies identificadas por cientistas | CC0 / CC BY / CC BY-SA (crédito obrigatório) | funciona | `--tipo imagem --fontes inaturalist` com o nome científico |
+| **iNaturalist** | só fotos → **não usar no vídeo** (o canal é só clipe); serve para conferir a aparência da espécie | CC0 / CC BY / CC BY-SA | funciona | `--tipo imagem --fontes inaturalist` |
 | **Internet Archive** | filmes antigos, documentários de domínio público, material de governo | filtrado para domínio público e CC BY / BY-SA | funciona (busca fraca) | `--fontes archive`; muito material com direitos é descartado pelo script |
 | NOAA Ocean Explorer / NOAA Fisheries | fundo do mar, peixes, recifes, tartarugas (o Oceano Vivo usou) | domínio público (governo dos EUA) | site abre | baixar pela página do vídeo |
 | Pixabay (vídeo e música) | acervo grande | Pixabay License | **bloqueado** para robôs (proteção do site) e a API precisa de chave | só se o usuário mandar a chave ou baixar ele mesmo |
@@ -43,8 +43,9 @@ Ethereal Relaxation (28 min, boa para fechar).
 - Areia em movimento → "sand blowing wind" (filtro sand), "sand ripples" → ótimos.
 - Chuva → "rain storm clouds" (filtro rain|storm|cloud), "raindrops", "lightning storm" → bons; conferir se não há casas.
 - Mangue/delta → "mangrove" (filtro mangrove), "river delta aerial" → bons.
-- Guará → "scarlet ibis" (filtro scarlet) + iNaturalist "Eudocimus ruber".
-- Marte → NASA images "mars dunes", "mars sand dunes HiRISE" (fotos) + Pexels "mars planet".
+- Guará → "scarlet ibis" (filtro scarlet), só vídeo.
+- Clipes do lugar sem o nome no título: `sondar_series.py` acha o resto de cada filmagem pelo número vizinho.
+- Marte → o canal não usa foto; no trecho de Marte mostrar dunas do próprio lugar.
 - Satélite/órbita → Pexels "satellite orbit earth", "earth from space" (CGI, fica bom).
 
 ## Buscas que falharam (não repetir)

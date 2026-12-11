@@ -51,25 +51,38 @@ def historico():
 
 
 # ---------------------------------------------------------------- fontes
+def pexels_video(v):
+    """Converte um vídeo da API do Pexels no formato comum; None se não houver arquivo horizontal >= 1280."""
+    # só horizontal (16:9); prefere o arquivo mais perto de 1920 de largura, sem ficar abaixo de 1280
+    arqs = [f for f in v["video_files"] if f.get("width") and f.get("height") and f["file_type"] == "video/mp4"
+            and f["width"] > f["height"] and f["width"] >= 1280]
+    arqs.sort(key=lambda f: (f["width"] < 1920, abs(f["width"] - 1920)))
+    if not arqs:
+        return None
+    f = arqs[0]
+    return dict(fonte="pexels", id=f"pexels:{v['id']}", titulo=v.get("url", "").rstrip("/").split("/")[-1],
+                url=f["link"], pagina=v["url"], largura=f["width"], altura=f["height"],
+                duracao=v.get("duration"), licenca="Pexels License", autor=v["user"]["name"],
+                credito=f"{v['user']['name']} / Pexels", thumb=v.get("image"), autor_id=v["user"].get("id"))
+
+
+def pexels_por_id(vid):
+    """Busca um vídeo do Pexels pelo número (None se não existir). Útil para achar o resto de uma filmagem:
+    quem sobe vários clipes de um lugar de uma vez recebe números seguidos."""
+    key = os.environ.get("PEXELS_API_KEY", "")
+    h = {"Authorization": key} if key else {}
+    try:
+        return pexels_video(get(f"https://api.pexels.com/videos/videos/{vid}", h))
+    except Exception:
+        return None
+
+
 def pexels(q, tipo, n, pagina=1):
     key = os.environ.get("PEXELS_API_KEY", "")
     h = {"Authorization": key} if key else {}  # sem chave local, o proxy do ambiente injeta a credencial salva
     if tipo == "video":
         d = get(f"https://api.pexels.com/videos/search?query={urllib.parse.quote(q)}&per_page={n}&page={pagina}&orientation=landscape&size=medium", h)
-        out = []
-        for v in d.get("videos", []):
-            # só horizontal (16:9); prefere o arquivo mais perto de 1920 de largura, sem ficar abaixo de 1280
-            arqs = [f for f in v["video_files"] if f.get("width") and f.get("height") and f["file_type"] == "video/mp4"
-                    and f["width"] > f["height"] and f["width"] >= 1280]
-            arqs.sort(key=lambda f: (f["width"] < 1920, abs(f["width"] - 1920)))
-            if not arqs:
-                continue
-            f = arqs[0]
-            out.append(dict(fonte="pexels", id=f"pexels:{v['id']}", titulo=v.get("url", "").rstrip("/").split("/")[-1],
-                            url=f["link"], pagina=v["url"], largura=f["width"], altura=f["height"],
-                            duracao=v.get("duration"), licenca="Pexels License", autor=v["user"]["name"],
-                            credito=f"{v['user']['name']} / Pexels", thumb=v.get("image")))
-        return out
+        return [x for x in (pexels_video(v) for v in d.get("videos", [])) if x]
     d = get(f"https://api.pexels.com/v1/search?query={urllib.parse.quote(q)}&per_page={n}&page={pagina}&orientation=landscape", h)
     return [dict(fonte="pexels", id=f"pexels-foto:{p['id']}", titulo=p.get("alt", ""), url=p["src"]["original"],
                  pagina=p["url"], largura=p["width"], altura=p["height"], duracao=None, licenca="Pexels License",

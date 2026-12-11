@@ -29,8 +29,8 @@
 - Nada de clipe repetido no mesmo vídeo; evitar os já usados em vídeos anteriores.
 - Diversidade por capítulo: aéreo/drone, plano geral, plano médio, detalhe/macro, animal, gente, céu,
   e uma visualização científica (NASA SVS) quando a narração explica um processo invisível.
-- Quando falta vídeo de uma espécie: foto do iNaturalist/Wikimedia com movimento lento (o montador faz),
-  no máximo 6–8 s, e no máximo 15% do tempo total em fotos.
+- **Sem foto nenhuma** (pedido do usuário). Quando falta vídeo de uma espécie, mostrar em vídeo o lugar onde
+  ela vive (o rio, o mangue, a lagoa) enquanto a narração fala dela.
 - Título até o minuto 1. Legenda de lugar só com local confirmado. Crédito pequeno no canto quando a
   licença pede (CC BY / BY-SA).
 - "INSCREVA-SE" discreto na tela durante a chamada (4 s).

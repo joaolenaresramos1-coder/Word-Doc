@@ -38,6 +38,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import buscar_midia as bm  # noqa: E402
 
+BASE = "."
+
 
 def norm(w):
     w = unicodedata.normalize("NFD", w.lower())
@@ -93,7 +95,9 @@ def buscar(cache, q, fontes, tipo, paginas=1, filtro=None):
         res = []
         for f in fontes.split(","):
             try:
-                if f == "pexels":
+                if f == "arquivo":  # lista pronta de candidatos (ex.: clipes_locais.json da sonda de séries)
+                    res += json.load(open(os.path.join(BASE, q)))
+                elif f == "pexels":
                     for pg in range(1, paginas + 1):
                         r = bm.pexels(q, tipo, 80, pg)
                         res += r
@@ -141,6 +145,8 @@ def main():
     plano_path = os.path.abspath(sys.argv[1])
     sem_baixar = "--sem-baixar" in sys.argv
     base = os.path.dirname(plano_path)
+    global BASE
+    BASE = base
     P = lambda x: x if os.path.isabs(x) else os.path.join(base, x)
     plano = json.load(open(plano_path))
     texto = open(P(plano["roteiro"])).read()
@@ -172,6 +178,7 @@ def main():
     excluir = re.compile(plano["excluir"]) if plano.get("excluir") else None
     # regex de pessoas em primeiro plano; vale para todo parágrafo que não tenha "pessoas": true
     sem_pessoas = re.compile(plano["sem_pessoas"]) if plano.get("sem_pessoas") else None
+    somente_video = plano.get("somente_video", True)  # o canal usa só clipes de vídeo, nunca foto
     # regex de clipes guardados para um trecho certo (ex.: imagens de uma vila); só buscas com "usar_reservados": true
     reservados = re.compile(plano["reservados"]) if plano.get("reservados") else None
     usados = set()
@@ -196,6 +203,8 @@ def main():
                 fontes = b.get("fontes", r.get("fontes", "pexels"))
                 tipo = b.get("tipo", r.get("tipo", "video"))
                 tipo = "imagem" if tipo in ("foto", "imagem", "image") else "video"
+                if somente_video and tipo != "video":
+                    continue
                 pags = b.get("paginas", r.get("paginas", 1))
                 filtro = b.get("filtro", r.get("filtro"))
                 lista = buscar(cache, q, fontes, tipo, pags, filtro)

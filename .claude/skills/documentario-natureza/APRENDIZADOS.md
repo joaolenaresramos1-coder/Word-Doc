@@ -4,6 +4,9 @@ Formato: `AAAA-MM-DD | vídeo | o que aconteceu → regra`.
 Correção que aparecer duas vezes sobe para "Regras fixas" no SKILL.md.
 
 ## Pedidos do usuário
+- 2026-12-11 | **Somente clipes de vídeo, nunca foto**, e clipes do próprio lugar; complemento só com clipes
+  ligados ao assunto. "Você não coloca coisas que não têm nada a ver." (planejar_cenas.py agora recusa foto por
+  padrão: "somente_video": true.)
 - 2026-12-11 | (início) | Duração mínima de 50 minutos → roteiro de 6.500–7.500 palavras.
 - 2026-12-11 | (início) | Vídeos antigos repetem muito as mesmas imagens → um clipe por vídeo, histórico entre vídeos, verificação < 3%.
 - 2026-12-11 | (início) | Faltava pedido de like/inscrição/comentário → uma chamada curta e natural entre 8 e 12 min + convite para comentar no fim.
