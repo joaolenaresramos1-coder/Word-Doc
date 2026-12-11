@@ -10,7 +10,8 @@ plano_busca.json (caminhos relativos à pasta do arquivo):
   "frases": "audio/narracao_final.frases.json",   # saída do transcrever.py
   "narracao": "audio/narracao_final.wav",
   "segundos_por_cena": 7,
-  "reserva": ["lencois maranhenses"],              # buscas usadas quando as do parágrafo se esgotam
+  "reserva": ["lencois maranhenses"],              # buscas usadas quando as do parágrafo se esgotam (as de arquivo
+                                                   # local primeiro; as demais se revezam a cada cena)
   "bloqueados": ["pexels:123"],                    # ids reprovados na revisão visual
   "reservados": "10727(07|08|19|2)",               # clipes guardados p/ buscas com "usar_reservados": true
   "excluir": "sahara|camel|dubai|australia",       # regex: descarta clipes cujo título/slug denuncia outro lugar
@@ -197,7 +198,11 @@ def main():
         reserva = [b if isinstance(b, dict) else {"q": b} for b in plano.get("reserva", [])]
         for c in range(n):
             escolhido = None
-            ordem = [buscas[(c + i) % len(buscas)] for i in range(len(buscas))] + reserva
+            # reserva: buscas de arquivo local primeiro; as outras giram a cada cena para não repetir o mesmo tema
+            fixa = [x for x in reserva if x.get("fontes") == "arquivo"]
+            gira = [x for x in reserva if x.get("fontes") != "arquivo"]
+            g = (k + c) % len(gira) if gira else 0
+            ordem = [buscas[(c + i) % len(buscas)] for i in range(len(buscas))] + fixa + gira[g:] + gira[:g]
             for b in ordem:
                 q = b["q"]
                 fontes = b.get("fontes", r.get("fontes", "pexels"))
@@ -213,7 +218,8 @@ def main():
                 while pos < len(lista):
                     cand = lista[pos]
                     pos += 1
-                    if cand["id"] in usados or cand["id"] in hist or cand["id"] in bloqueados or not cand.get("url"):
+                    if cand["id"] in usados or cand["id"] in hist or cand["id"].split("#")[0] in bloqueados \
+                            or not (cand.get("url") or cand.get("arquivo_local")):
                         continue
                     desc = norm_url((cand.get("titulo") or "") + " " + (cand.get("pagina") or ""))
                     if excluir and excluir.search(desc):

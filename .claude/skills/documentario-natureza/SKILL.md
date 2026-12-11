@@ -55,7 +55,11 @@ Pasta de cada vídeo: `producao/<slug>/` (fica fora do git; veja `.gitignore`).
    Escolha, baixe para `producao/<slug>/midia/` e escreva `edicao.json` (formato no topo de `montar_video.py`).
    Clipes do lugar primeiro: busque o nome do lugar e das cidades vizinhas em várias páginas e rode
    `scripts/sondar_series.py` com os clipes confirmados para achar o resto de cada filmagem.
-   Depois revise as miniaturas (`scripts/revisar_clipes.py`) e bloqueie o que não for do lugar.
+   Se houver pouco material do lugar, corte cada clipe local em vários trechos com `scripts/pedacos_locais.py`
+   (fonte `{"q": "locais_pedacos.json", "fontes": "arquivo"}`) e complete só com cenas neutras (céu, chuva, mar),
+   que o planejador reveza a cada cena. Peça ao usuário, logo no início, os vídeos do lugar que o servidor não baixa.
+   Depois revise as miniaturas (`scripts/revisar_clipes.py`) e bloqueie o que não for do lugar; repita até a
+   rodada não trazer clipe novo reprovado (revise só as cenas novas de cada rodada).
 4. **Trilha**: 3–5 faixas ambientes, sem batida, de licença livre (veja `referencias/fontes-de-midia.md`),
    trocando a cada capítulo ou dois. Crédito na descrição.
 5. **Prévia**: `python3 scripts/montar_video.py producao/<slug>/edicao.json --previa`, confira quadros

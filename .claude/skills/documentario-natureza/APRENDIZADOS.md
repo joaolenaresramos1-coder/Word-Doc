@@ -35,6 +35,17 @@ Correção que aparecer duas vezes sobe para "Regras fixas" no SKILL.md.
   "barreirinhas" traz cidades da Bahia. Clipe "do local" só com o nome do lugar no slug ou da mesma filmagem de
   quem filmou o lugar (conferida nas miniaturas). Ver "LOCRX" no gera_plano_busca.py da produção dos Lençóis.
 - 2026-12-11 | NASA SVS: o vídeo "Web" do SVS 15107 (Lençóis) tem só 4 s; o longo é o "Hyperwall" (5760 px).
+- 2026-12-11 | Lençóis: varrendo 22 buscas x 5 páginas no Pexels, só existem ~48 clipes comprovadamente do lugar
+  (~20 min de imagem). Archive.org só tem TV e cópias do YouTube (sem licença livre); Coverr/Videvo/Mixkit nada.
+  Pixabay: a API aceita a chave só na URL, e o formulário seguro de credenciais só injeta cabeçalho → não dá para usar
+  sem expor a chave. → Cortar cada clipe local em vários trechos (scripts/pedacos_locais.py) e pedir ao usuário os
+  vídeos do Commons logo no início da produção, antes de gravar a narração.
+- 2026-12-11 | Buscas "neutras" que mais trazem OUTRO lugar (não usar quando a regra é só do local): "desert lagoon",
+  "sand dunes sky/drone", "white sand dunes aerial", "turquoise lagoon" (Mediterrâneo), "crystal clear water" e
+  "underwater sand" (recife, pedras, piscina), "waves crashing shore" (costões de pedra), "dune vegetation" (cercas,
+  dunas da Europa), "coastal shrubs", "river aerial" (montanhas). Areia dourada/laranja = Saara: bloquear.
+  As mais seguras: nuvens/chuva ("rain storm clouds", "cumulus clouds timelapse", "storm clouds over sea"),
+  "ocean waves", "sea foam waves", "water surface sunlight" — mesmo assim olhar se aparece montanha, cidade ou píer.
 
 ## Escrita do roteiro
 - 2026-12-11 | Lençóis Maranhenses | O primeiro rascunho com 13 capítulos deu só ~5.000 palavras (35–41 min). Para 50 min foram precisos 18 capítulos (~7.000 palavras). → Planejar desde o início 16–18 capítulos de 350–450 palavras, e não 10–13.
@@ -43,4 +54,7 @@ Correção que aparecer duas vezes sobe para "Regras fixas" no SKILL.md.
 
 ## Produções
 (Preencher: data | título | minutos | palavras | clipes | % repetição | resultado/feedback.)
-- 2026-12-11 | Lençóis Maranhenses | roteiro entregue: 6.975 palavras, 18 capítulos, CTA ~10–11 min | aguardando narração do usuário.
+- 2026-12-11 | Lençóis Maranhenses | roteiro entregue: 6.975 palavras, 18 capítulos, CTA ~10–11 min.
+- 2026-12-11 | Lençóis Maranhenses | narração de 44,5 min; o usuário preferiu não gravar os 2 complementos → pausas
+  de 30 s entre capítulos (só imagem e música) levaram a 50,5 min. 337 cenas de 10 s: 21% clipes do local (91 trechos
+  de 48 clipes), 3% satélite NASA, o resto céu/chuva/mar revisado em 6 rodadas (~150 clipes bloqueados).
