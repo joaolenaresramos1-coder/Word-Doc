@@ -27,7 +27,7 @@ for i, c in enumerate(cfg["cenas"]):
     arq = os.path.join(base, c["arquivo"])
     rot = esc(f"{i} {t/60:.1f}m {c['id']}")
     rot2 = esc(c.get("busca", "")[:34])
-    vf = (f"scale=320:180:force_original_aspect_ratio=increase,crop=320:180,"
+    vf = (f"scale=320:180:force_original_aspect_ratio=increase,crop=320:180,format=yuvj420p,"
           f"drawtext=text='{rot}':fontcolor=yellow:fontsize=13:x=3:y=3:box=1:boxcolor=black@0.6,"
           f"drawtext=text='{rot2}':fontcolor=white:fontsize=12:x=3:y=162:box=1:boxcolor=black@0.6")
     video = not arq.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"))

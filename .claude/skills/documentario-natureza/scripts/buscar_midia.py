@@ -213,7 +213,7 @@ def wikimedia(q, tipo, n):
 
 
 def inaturalist(q, tipo, n):
-    if tipo != "imagem":
+    if tipo not in ("imagem", "foto"):
         return []
     d = get("https://api.inaturalist.org/v1/observations?" + urllib.parse.urlencode({
         "taxon_name": q, "photos": "true", "quality_grade": "research", "photo_license": "cc0,cc-by,cc-by-sa",

@@ -42,3 +42,13 @@
 3. `buscar_midia.py` com 2–3 buscas por bloco (inglês + nome científico); escolha o mais fiel.
 4. A duração de cada cena no `edicao.json` = tempo do bloco; o montador ajusta o total à narração.
 5. Pausas da narração (6–14 s entre capítulos) pedem planos amplos e bonitos (paisagem, céu, aéreo).
+
+## Revisão visual obrigatória (antes da prévia)
+`revisar_clipes.py edicao.json` gera folhas 6x5 na ordem do vídeo. Reprovar e pôr em "bloqueados":
+- paisagem de outro lugar: montanhas atrás das dunas, deserto alaranjado (Saara/Namíbia), pinheiros, neve, cidade;
+- carros, quadriciclos e turistas em selfie fora dos trechos de turismo;
+- bichos e plantas de outra região (garça-cinzenta, arara em trecho de guará, dendê no lugar de buriti);
+- maquetes 3D com fundo cinza, mapas, laboratório em excesso.
+Imagens boas mas no trecho errado (ex.: aérea de uma vila na foz) vão para "reservados" e entram só nas
+buscas com "usar_reservados": true. No Lençóis, ~25% dos clipes da primeira passada foram reprovados.
+

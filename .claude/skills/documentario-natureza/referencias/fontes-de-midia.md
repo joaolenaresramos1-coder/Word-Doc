@@ -31,5 +31,29 @@ Situação testada no servidor na nuvem em **11/12/2026**. Atualize esta tabela 
 - Anotar crédito e licença de tudo em `descricao_youtube.txt`.
 - Preferir material com `"ja_usado": false` (o script ordena assim).
 
+## Música: volume
+As faixas da Incompetech variam muito de volume (de -16 a -34 LUFS). Normalizar cada uma para -20 LUFS antes
+de montar (`ffmpeg -i faixa.mp3 -af loudnorm=I=-20:TP=-2:LRA=11 -ar 48000 -ac 2 01_faixa.wav`) e descartar as
+muito baixas. Faixas calmas boas: Lightless Dawn, Clean Soul, Healing, Meditation Impromptu 02, Dreamer,
+Ethereal Relaxation (28 min, boa para fechar).
+
 ## Buscas que funcionaram
 (Preencher a cada produção: tema → busca → fonte → observação.)
+- Lençóis Maranhenses → "lencois maranhenses" / "... aerial" / "... lagoon" (Pexels, 3–4 páginas) → ~160 clipes reais.
+- Areia em movimento → "sand blowing wind" (filtro sand), "sand ripples" → ótimos.
+- Chuva → "rain storm clouds" (filtro rain|storm|cloud), "raindrops", "lightning storm" → bons; conferir se não há casas.
+- Mangue/delta → "mangrove" (filtro mangrove), "river delta aerial" → bons.
+- Guará → "scarlet ibis" (filtro scarlet) + iNaturalist "Eudocimus ruber".
+- Marte → NASA images "mars dunes", "mars sand dunes HiRISE" (fotos) + Pexels "mars planet".
+- Satélite/órbita → Pexels "satellite orbit earth", "earth from space" (CGI, fica bom).
+
+## Buscas que falharam (não repetir)
+- "daphnia water flea" → shopping, células; "plankton microscope" → laboratório (serve só p/ "cientistas").
+- "heron fishing" → garças de outros continentes; usar "great egret" + iNaturalist "Ardea cocoi".
+- "palm grove" → dendê/coqueiro; para buriti usar iNaturalist "Mauritia flexuosa".
+- "tropical flowers" → flores de jardim; para flora usar nomes científicos de espécies da região.
+- "fish underwater lake" → peixe de aquário/recife; excluir "koi|reef|aquarium".
+- "otter" → lontras em cativeiro e lontra-marinha (Pacífico); usar iNaturalist "Lontra longicaudis".
+- "weaving straw handicraft" → artesãos do Nepal; conferir sempre o país.
+- "goats", "oil lamp", "cassava", "old sailing ship" → resultados fora do tema.
+- Wikimedia devolve mapas de distribuição para nomes de espécie: excluir "area.png|map|distribution".

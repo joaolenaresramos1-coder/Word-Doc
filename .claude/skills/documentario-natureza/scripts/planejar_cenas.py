@@ -12,6 +12,7 @@ plano_busca.json (caminhos relativos à pasta do arquivo):
   "segundos_por_cena": 7,
   "reserva": ["lencois maranhenses"],              # buscas usadas quando as do parágrafo se esgotam
   "bloqueados": ["pexels:123"],                    # ids reprovados na revisão visual
+  "reservados": "10727(07|08|19|2)",               # clipes guardados p/ buscas com "usar_reservados": true
   "excluir": "sahara|camel|dubai|australia",       # regex: descarta clipes cujo título/slug denuncia outro lugar
   "sem_pessoas": "\\b(man|woman|girl|boy|people|person|tourist|selfie|couple)\\b",  # salvo parágrafos com "pessoas": true
   "base_edicao": { ...campos do edicao.json: saida, musicas, titulo, textos, grade, fusao... },
@@ -171,6 +172,8 @@ def main():
     excluir = re.compile(plano["excluir"]) if plano.get("excluir") else None
     # regex de pessoas em primeiro plano; vale para todo parágrafo que não tenha "pessoas": true
     sem_pessoas = re.compile(plano["sem_pessoas"]) if plano.get("sem_pessoas") else None
+    # regex de clipes guardados para um trecho certo (ex.: imagens de uma vila); só buscas com "usar_reservados": true
+    reservados = re.compile(plano["reservados"]) if plano.get("reservados") else None
     usados = set()
     os.makedirs(P("midia"), exist_ok=True)
     cenas = []
@@ -192,6 +195,7 @@ def main():
                 q = b["q"]
                 fontes = b.get("fontes", r.get("fontes", "pexels"))
                 tipo = b.get("tipo", r.get("tipo", "video"))
+                tipo = "imagem" if tipo in ("foto", "imagem", "image") else "video"
                 pags = b.get("paginas", r.get("paginas", 1))
                 filtro = b.get("filtro", r.get("filtro"))
                 lista = buscar(cache, q, fontes, tipo, pags, filtro)
@@ -206,6 +210,8 @@ def main():
                     if excluir and excluir.search(desc):
                         continue
                     if sem_pessoas and not r.get("pessoas") and sem_pessoas.search(desc):
+                        continue
+                    if reservados and not b.get("usar_reservados") and reservados.search(desc):
                         continue
                     if tipo == "video" and cand.get("duracao") and cand["duracao"] < 4:
                         continue
