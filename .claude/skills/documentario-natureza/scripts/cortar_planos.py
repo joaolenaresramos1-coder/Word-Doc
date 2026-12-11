@@ -6,7 +6,7 @@ Uso:
 
 Entrada: lista JSON com {"arquivo": "midia/commons/x.webm", "titulo", "pagina", "licenca", "autor", "credito"}
 (caminhos relativos à pasta do JSON). Cada vídeo é cortado onde a imagem muda de plano (detecção de cena do
-ffmpeg); planos com menos de 4 s são descartados e planos longos (>14 s) viram pedaços de ~8 s.
+ffmpeg; "pedacos_fixos": true corta em fatias de ~8 s); planos com menos de 4 s são descartados e planos longos (>14 s) viram pedaços de ~8 s.
 Saída: candidatos no formato do buscar_midia.py com "arquivo_local" — servem como fonte "arquivo" no
 plano_busca.json: {"q": "commons_planos.json", "fontes": "arquivo"}. Cada plano tem id próprio, então
 nenhuma imagem se repete.
@@ -38,7 +38,10 @@ for v in json.load(open(entrada)):
         print("faltando:", v["arquivo"])
         continue
     total = dur(arq)
-    marcas = [0.0] + [t for t in cortes(arq) if 0.5 < t < total - 0.5] + [total]
+    if v.get("pedacos_fixos"):  # vídeo sem cortes secos (fusões contínuas, time-lapse de satélite): fatias fixas
+        marcas = [0.0, total]
+    else:
+        marcas = [0.0] + [t for t in cortes(arq) if 0.5 < t < total - 0.5] + [total]
     planos = []
     for a, b in zip(marcas[:-1], marcas[1:]):
         a, b = a + 0.3, b - 0.3  # longe da emenda (fusões do vídeo original)
