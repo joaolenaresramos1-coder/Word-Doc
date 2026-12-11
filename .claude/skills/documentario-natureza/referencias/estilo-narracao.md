@@ -29,7 +29,7 @@
    "Bem-vindos ao..." / "Esta é a história dos..." → **cartela de título** na tela.
 2. **O problema e a pergunta-guia (1–3 min):** "Se o deserto não dá comida, quem alimenta os seus predadores?"
    E o mapa da viagem: "Vamos seguir a comida, do mar gelado... até os salares dos Andes."
-3. **Capítulos (10–13 × 4–5 min).** Cada um:
+3. **Capítulos (16–18 × ~3 min, 350–450 palavras).** Cada um:
    - abre com hora do dia + lugar ("Antes do sol nascer, a floresta parece imóvel.");
    - explica um mecanismo em degraus;
    - traz 2–4 personagens (espécies ou pessoas) com um detalhe surpreendente cada;

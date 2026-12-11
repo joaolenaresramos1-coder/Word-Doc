@@ -22,5 +22,11 @@ Correção que aparecer duas vezes sobe para "Regras fixas" no SKILL.md.
 - 2026-12-11 | Pixabay bloqueia robôs; Mixkit, NASA, NASA SVS, iNaturalist, Archive.org, Incompetech funcionam.
 - 2026-12-11 | Mixkit: a busca só funciona por palavra-chave única em inglês (página /free-stock-video/<palavra>/).
 
+## Escrita do roteiro
+- 2026-12-11 | Lençóis Maranhenses | O primeiro rascunho com 13 capítulos deu só ~5.000 palavras (35–41 min). Para 50 min foram precisos 18 capítulos (~7.000 palavras). → Planejar desde o início 16–18 capítulos de 350–450 palavras, e não 10–13.
+- 2026-12-11 | Lençóis Maranhenses | Bons capítulos extras com fatos verificáveis: o material visto de perto (o grão de quartzo), um dia completo no lugar, a ligação com outro planeta (dunas de Marte), as plantas pioneiras, o lugar visto por satélite (Landsat/NASA), espécies ameaçadas uma a uma.
+- 2026-12-11 | Lençóis Maranhenses | Quando as fontes discordam (chuva 1.200–2.000 mm; dunas 20–40 m; área), usar faixa ("entre... e...") ou o valor mais conservador, e citar quem mediu ("segundo a NASA").
+
 ## Produções
 (Preencher: data | título | minutos | palavras | clipes | % repetição | resultado/feedback.)
+- 2026-12-11 | Lençóis Maranhenses | roteiro entregue: 6.975 palavras, 18 capítulos, CTA ~10–11 min | aguardando narração do usuário.

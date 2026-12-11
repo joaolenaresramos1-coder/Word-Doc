@@ -37,7 +37,7 @@ Pasta de cada vídeo: `producao/<slug>/` (fica fora do git; veja `.gitignore`).
 
 1. **Pesquisa e roteiro** → `referencias/estilo-narracao.md`.
    - Pesquise na web cada número, data e nome; use "cerca de", "estima-se" quando as fontes variam.
-   - Monte 10–13 capítulos de 4–5 min em torno de **uma pergunta-guia** e **um fio condutor**
+   - Monte 16–18 capítulos de 350–450 palavras (~3 min cada) em torno de **uma pergunta-guia** e **um fio condutor**
      (uma gota, um animal, a comida, uma onda) que volta no final.
    - Salve `roteiro_narracao.txt` (só narração), `roteiro_marcado.md` (capítulos + ideias de imagem
      por parágrafo + fontes) e `descricao_youtube.txt` (resumo, capítulos com tempo, fontes, créditos).
