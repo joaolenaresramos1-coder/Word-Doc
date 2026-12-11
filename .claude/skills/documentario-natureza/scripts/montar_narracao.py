@@ -36,6 +36,12 @@ def acha(frases, inicio):
     for i in range(len(frases) - 1):
         if alvo[:20] in norm(frases[i]["texto"] + " " + frases[i + 1]["texto"]):
             return i
+    # tolera erros de grafia do transcritor ("oases" no lugar de "oásis"): melhor semelhança no começo da frase
+    import difflib
+    notas = [(difflib.SequenceMatcher(None, alvo, norm(f["texto"])[:len(alvo)]).ratio(), i) for i, f in enumerate(frases)]
+    nota, i = max(notas)
+    if nota >= 0.85:
+        return i
     raise SystemExit(f"Não achei a frase: {inicio}")
 
 
