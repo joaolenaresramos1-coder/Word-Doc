@@ -14,8 +14,13 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import buscar_midia as bm  # noqa: E402
 
-args = [a for a in sys.argv[1:] if not a.startswith("--")]
-raio = int(sys.argv[sys.argv.index("--raio") + 1]) if "--raio" in sys.argv else 5
+argv = sys.argv[1:]
+raio = 5
+if "--raio" in argv:
+    k = argv.index("--raio")
+    raio = int(argv[k + 1])
+    del argv[k:k + 2]  # o valor do raio não é semente
+args = [a for a in argv if not a.startswith("--")]
 saida, seeds = args[0], sorted({int(x) for x in args[1:] if x.isdigit()})
 grupos = [[seeds[0]]]
 for i in seeds[1:]:
