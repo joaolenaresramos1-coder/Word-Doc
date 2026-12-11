@@ -1,0 +1,35 @@
+# Fontes de imagem, vídeo e música
+
+Situação testada no servidor na nuvem em **11/12/2026**. Atualize esta tabela sempre que algo mudar.
+
+| Fonte | O que tem | Licença | Situação | Como |
+|---|---|---|---|---|
+| **Pexels** | maior acervo de vídeo de natureza em 4K/1080p | Pexels License (uso livre, sem crédito obrigatório; damos crédito mesmo assim) | **precisa da chave de API do usuário** | `buscar_midia.py --fontes pexels` (lê `PEXELS_API_KEY` ou a credencial salva no ambiente) |
+| **Mixkit** | vídeo 1080p/4K curado, bom para paisagem, água, floresta, céu | Mixkit Free License | funciona | busca por uma palavra-chave em inglês (`waterfall`, `rainforest`, `desert`) |
+| **NASA Image and Video Library** | Terra vista do espaço, satélite, furacões, auroras, queimadas | domínio público | funciona | `--fontes nasa` |
+| **NASA SVS** | visualizações científicas: correntes, vapor d'água, nuvens, gelo, globo girando | domínio público (dar crédito) | funciona | `--fontes svs`, depois `--detalhar-svs ID` para os arquivos |
+| **Wikimedia Commons** | fotos e vídeos de espécies, lugares, ciência, mapas | CC BY / CC BY-SA / domínio público (crédito obrigatório) | **instável**: o servidor na nuvem às vezes leva bloqueio por excesso de acesso (erro 429). O script espera e tenta de novo | `--fontes wikimedia` |
+| **iNaturalist** | fotos de espécies identificadas por cientistas | CC0 / CC BY / CC BY-SA (crédito obrigatório) | funciona | `--tipo imagem --fontes inaturalist` com o nome científico |
+| **Internet Archive** | filmes antigos, documentários de domínio público, material de governo | filtrado para domínio público e CC BY / BY-SA | funciona (busca fraca) | `--fontes archive`; muito material com direitos é descartado pelo script |
+| NOAA Ocean Explorer / NOAA Fisheries | fundo do mar, peixes, recifes, tartarugas (o Oceano Vivo usou) | domínio público (governo dos EUA) | site abre | baixar pela página do vídeo |
+| Pixabay (vídeo e música) | acervo grande | Pixabay License | **bloqueado** para robôs (proteção do site) e a API precisa de chave | só se o usuário mandar a chave ou baixar ele mesmo |
+| Coverr | vídeo de estilo de vida | — | API precisa de chave | pouco útil para natureza |
+
+## Música (sem batida, ambiente)
+| Fonte | Licença | Situação |
+|---|---|---|
+| Incompetech (Kevin MacLeod) | CC BY 4.0 — crédito na descrição | funciona (download direto do mp3) |
+| Free Music Archive (gênero Ambient) | varia por faixa; usar só CC BY / CC0 | funciona |
+| ccMixter | CC, conferir cada faixa | funciona |
+| Biblioteca de áudio do YouTube | livre para o YouTube | só o usuário baixa (precisa de login) |
+
+## Regras de escolha
+- Prioridade: o clipe que mostra **exatamente** o que a frase diz > qualidade de imagem > fonte.
+- Resolução mínima 1080p para vídeo. Arquivo antigo/baixa resolução (NOAA, Archive) só quando é a
+  única imagem real daquilo; nunca em janela pequena com tarja preta (o montador já preenche a tela).
+- Conferir o local real do clipe na página antes de pôr legenda de lugar.
+- Anotar crédito e licença de tudo em `descricao_youtube.txt`.
+- Preferir material com `"ja_usado": false` (o script ordena assim).
+
+## Buscas que funcionaram
+(Preencher a cada produção: tema → busca → fonte → observação.)

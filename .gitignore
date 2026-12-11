@@ -1,0 +1,9 @@
+# Produções: clipes, áudios e vídeos são pesados e temporários
+producao/*
+!producao/README.md
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+__pycache__/

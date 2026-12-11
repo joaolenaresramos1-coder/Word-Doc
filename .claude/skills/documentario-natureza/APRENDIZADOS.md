@@ -1,0 +1,25 @@
+# Aprendizados (atualizar a cada produção e a cada pedido do usuário)
+
+Formato: `AAAA-MM-DD | vídeo | o que aconteceu → regra`.
+Correção que aparecer duas vezes sobe para "Regras fixas" no SKILL.md.
+
+## Pedidos do usuário
+- 2026-12-11 | (início) | Duração mínima de 50 minutos → roteiro de 6.500–7.500 palavras.
+- 2026-12-11 | (início) | Vídeos antigos repetem muito as mesmas imagens → um clipe por vídeo, histórico entre vídeos, verificação < 3%.
+- 2026-12-11 | (início) | Faltava pedido de like/inscrição/comentário → uma chamada curta e natural entre 8 e 12 min + convite para comentar no fim.
+- 2026-12-11 | (início) | Entregar só a parte narrada para gerar a voz; o usuário gera a narração e devolve.
+- 2026-12-11 | (início) | Depois de aprovado e baixado, apagar clipes, rascunhos e prévias; o vídeo final o usuário apaga.
+- 2026-12-11 | (início) | Avisar quando não conseguir acessar algum banco (Pexels, Wikimedia...).
+
+## Calibração da voz
+- Referências: 123–145 palavras/min (Rios 125, Atacama 145, Oceano 123).
+- (Registrar aqui as palavras/min reais de cada narração recebida e ajustar a meta de palavras.)
+
+## Bancos de imagens
+- 2026-12-11 | Pexels responde, mas precisa da chave de API do usuário.
+- 2026-12-11 | Wikimedia Commons às vezes recusa o servidor na nuvem (429); esperar e tentar de novo funcionou.
+- 2026-12-11 | Pixabay bloqueia robôs; Mixkit, NASA, NASA SVS, iNaturalist, Archive.org, Incompetech funcionam.
+- 2026-12-11 | Mixkit: a busca só funciona por palavra-chave única em inglês (página /free-stock-video/<palavra>/).
+
+## Produções
+(Preencher: data | título | minutos | palavras | clipes | % repetição | resultado/feedback.)
