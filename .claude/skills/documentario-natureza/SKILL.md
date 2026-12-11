@@ -8,6 +8,8 @@ description: Use ao criar roteiro, narração ou vídeo para o canal de document
 Antes de qualquer coisa, leia `APRENDIZADOS.md` (nesta pasta): ali estão as correções que o
 usuário já pediu e as calibrações medidas. Elas valem mais do que este arquivo.
 
+Exemplos reais do estilo: `referencias/transcricoes/` (transcrição automática dos 3 vídeos de referência).
+
 O relatório completo da análise dos vídeos de referência está em `relatorio/RELATORIO-como-fazer-os-videos.md`
 (na raiz do repositório). Detalhes de cada etapa ficam em `referencias/`.
 
