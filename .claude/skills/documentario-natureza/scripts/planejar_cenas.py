@@ -224,6 +224,13 @@ def main():
                         continue
                     if tipo == "video" and cand.get("duracao") and cand["duracao"] < 4:
                         continue
+                    # curto demais para a cena: o montador só desacelera até 1,6x e depois repetiria o clipe
+                    if tipo == "video" and cand.get("duracao") and \
+                            (cand["duracao"] - cand.get("inicio", 1.0)) * 1.6 < dur / n:
+                        continue
+                    if cand.get("arquivo_local"):  # plano de um vídeo já baixado (ex.: Commons cortado em planos)
+                        escolhido = (cand, cand["arquivo_local"])
+                        break
                     ext = ".mp4" if tipo == "video" else os.path.splitext(cand["url"].split("?")[0])[1] or ".jpg"
                     nome = re.sub(r"[^A-Za-z0-9_-]", "_", cand["id"])[:80] + ext
                     destino = P(os.path.join("midia", nome))
@@ -243,7 +250,8 @@ def main():
                 continue
             cand, arq = escolhido
             usados.add(cand["id"])
-            cena = {"arquivo": arq, "id": cand["id"], "duracao": round(dur / n, 2), "inicio_no_clipe": 1.0,
+            cena = {"arquivo": arq, "id": cand["id"], "duracao": round(dur / n, 2),
+                    "inicio_no_clipe": cand.get("inicio", 1.0),
                     "fonte": cand["fonte"], "busca": q}
             if c == 0 and r.get("legenda") and r.get("_legenda_usada") is None:
                 cena["legenda"] = r["legenda"]
