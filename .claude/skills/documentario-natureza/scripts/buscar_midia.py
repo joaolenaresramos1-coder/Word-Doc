@@ -51,11 +51,11 @@ def historico():
 
 
 # ---------------------------------------------------------------- fontes
-def pexels(q, tipo, n):
+def pexels(q, tipo, n, pagina=1):
     key = os.environ.get("PEXELS_API_KEY", "")
     h = {"Authorization": key} if key else {}  # sem chave local, o proxy do ambiente injeta a credencial salva
     if tipo == "video":
-        d = get(f"https://api.pexels.com/videos/search?query={urllib.parse.quote(q)}&per_page={n}&orientation=landscape&size=medium", h)
+        d = get(f"https://api.pexels.com/videos/search?query={urllib.parse.quote(q)}&per_page={n}&page={pagina}&orientation=landscape&size=medium", h)
         out = []
         for v in d.get("videos", []):
             # só horizontal (16:9); prefere o arquivo mais perto de 1920 de largura, sem ficar abaixo de 1280
@@ -68,9 +68,9 @@ def pexels(q, tipo, n):
             out.append(dict(fonte="pexels", id=f"pexels:{v['id']}", titulo=v.get("url", "").rstrip("/").split("/")[-1],
                             url=f["link"], pagina=v["url"], largura=f["width"], altura=f["height"],
                             duracao=v.get("duration"), licenca="Pexels License", autor=v["user"]["name"],
-                            credito=f"{v['user']['name']} / Pexels"))
+                            credito=f"{v['user']['name']} / Pexels", thumb=v.get("image")))
         return out
-    d = get(f"https://api.pexels.com/v1/search?query={urllib.parse.quote(q)}&per_page={n}&orientation=landscape", h)
+    d = get(f"https://api.pexels.com/v1/search?query={urllib.parse.quote(q)}&per_page={n}&page={pagina}&orientation=landscape", h)
     return [dict(fonte="pexels", id=f"pexels-foto:{p['id']}", titulo=p.get("alt", ""), url=p["src"]["original"],
                  pagina=p["url"], largura=p["width"], altura=p["height"], duracao=None, licenca="Pexels License",
                  autor=p["photographer"], credito=f"{p['photographer']} / Pexels") for p in d.get("photos", [])]

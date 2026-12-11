@@ -205,8 +205,16 @@ def main():
         ai += 1
     mus = [p(m) for m in cfg.get("musicas", [])]
     if mus:
+        # cada faixa toca inteira, na ordem; a lista recomeça se ainda faltar música (sem cortar faixa ao meio)
+        durs = [dur(m) for m in mus]
+        seq, soma, k = [], 0.0, 0
+        while soma < total + 4:
+            seq.append(mus[k % len(mus)])
+            soma += durs[k % len(mus)] - 4
+            k += 1
+        mus = seq
         for m in mus:
-            cmd += ["-stream_loop", "-1", "-t", f"{total/len(mus)+4:.2f}", "-i", m]
+            cmd += ["-i", m]
         cad = "".join(f"[{ai+k}:a]aformat=sample_rates=48000:channel_layouts=stereo[m{k}];" for k in range(len(mus)))
         if len(mus) > 1:
             atual = "m0"

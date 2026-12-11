@@ -14,6 +14,7 @@ Correção que aparecer duas vezes sobe para "Regras fixas" no SKILL.md.
 ## Calibração da voz
 - Referências: 123–145 palavras/min (Rios 125, Atacama 145, Oceano 123).
 - (Registrar aqui as palavras/min reais de cada narração recebida e ajustar a meta de palavras.)
+- 2026-12-11 | Lençóis Maranhenses | A voz de IA do usuário falou ~168 palavras/min e quase sem pausas (a maior com 1,3 s): 6.975 palavras deram só 41,5 min. → Meta para 50 min com essa voz: ~8.000 palavras + pausas de 8 s com música entre capítulos (montar_narracao.py). Alternativa: pedir que o usuário reduza a velocidade da voz para ~0,85.
 
 ## Bancos de imagens
 - 2026-12-11 | Pexels funcionando: a chave fica nos "Network secrets" do ambiente, no cabeçalho `Authorization` SEM a palavra "Bearer" (com Bearer o Pexels responde "Invalid API key"). Não precisa de variável PEXELS_API_KEY.
@@ -21,6 +22,8 @@ Correção que aparecer duas vezes sobe para "Regras fixas" no SKILL.md.
 - 2026-12-11 | Wikimedia Commons às vezes recusa o servidor na nuvem (429); esperar e tentar de novo funcionou.
 - 2026-12-11 | Pixabay bloqueia robôs; Mixkit, NASA, NASA SVS, iNaturalist, Archive.org, Incompetech funcionam.
 - 2026-12-11 | Mixkit: a busca só funciona por palavra-chave única em inglês (página /free-stock-video/<palavra>/).
+- 2026-12-11 | Pexels tem ~160 clipes reais dos Lençóis ("lencois maranhenses", 4 páginas), mas a relevância cai rápido em buscas de espécie ("manatee" devolve foca e hipopótamo). → Usar "filtro" (regex no slug da URL, que descreve o vídeo) e várias páginas; para bichos raros, fotos do iNaturalist/Wikimedia.
+- 2026-12-11 | Buscas genéricas trazem desertos de outros lugares (Austrália, Saara...) e turistas em selfie. → "excluir" (regex de lugares) e "sem_pessoas" no plano_busca.json; parágrafos de turismo levam "pessoas": true. O slug nem sempre diz que há gente: sempre fazer a revisão visual (revisar_clipes.py) e pôr os reprovados em "bloqueados".
 
 ## Escrita do roteiro
 - 2026-12-11 | Lençóis Maranhenses | O primeiro rascunho com 13 capítulos deu só ~5.000 palavras (35–41 min). Para 50 min foram precisos 18 capítulos (~7.000 palavras). → Planejar desde o início 16–18 capítulos de 350–450 palavras, e não 10–13.
