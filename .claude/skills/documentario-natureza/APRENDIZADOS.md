@@ -28,6 +28,14 @@ Correção que aparecer duas vezes sobe para "Regras fixas" no SKILL.md.
 - 2026-12-11 | Pexels tem ~160 clipes reais dos Lençóis ("lencois maranhenses", 4 páginas), mas a relevância cai rápido em buscas de espécie ("manatee" devolve foca e hipopótamo). → Usar "filtro" (regex no slug da URL, que descreve o vídeo) e várias páginas; para bichos raros, fotos do iNaturalist/Wikimedia.
 - 2026-12-11 | Buscas genéricas trazem desertos de outros lugares (Austrália, Saara...) e turistas em selfie. → "excluir" (regex de lugares) e "sem_pessoas" no plano_busca.json; parágrafos de turismo levam "pessoas": true. O slug nem sempre diz que há gente: sempre fazer a revisão visual (revisar_clipes.py) e pôr os reprovados em "bloqueados".
 
+- 2026-12-11 | Wikimedia Commons tem vídeos reais do lugar (Lençóis: 8 vídeos, 3 longos da Voz da América em
+  domínio público), mas o servidor de arquivos (upload.wikimedia.org) bloqueou este servidor na nuvem com 429 por
+  mais de 45 min, inclusive as versões convertidas. → Passar os links ao usuário para ele baixar e enviar.
+- 2026-12-11 | A busca do Pexels é aproximada: "lencois maranhenses" também traz Ceará, Colômbia e França, e
+  "barreirinhas" traz cidades da Bahia. Clipe "do local" só com o nome do lugar no slug ou da mesma filmagem de
+  quem filmou o lugar (conferida nas miniaturas). Ver "LOCRX" no gera_plano_busca.py da produção dos Lençóis.
+- 2026-12-11 | NASA SVS: o vídeo "Web" do SVS 15107 (Lençóis) tem só 4 s; o longo é o "Hyperwall" (5760 px).
+
 ## Escrita do roteiro
 - 2026-12-11 | Lençóis Maranhenses | O primeiro rascunho com 13 capítulos deu só ~5.000 palavras (35–41 min). Para 50 min foram precisos 18 capítulos (~7.000 palavras). → Planejar desde o início 16–18 capítulos de 350–450 palavras, e não 10–13.
 - 2026-12-11 | Lençóis Maranhenses | Bons capítulos extras com fatos verificáveis: o material visto de perto (o grão de quartzo), um dia completo no lugar, a ligação com outro planeta (dunas de Marte), as plantas pioneiras, o lugar visto por satélite (Landsat/NASA), espécies ameaçadas uma a uma.
