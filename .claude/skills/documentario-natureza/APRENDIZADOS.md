@@ -16,7 +16,8 @@ Correção que aparecer duas vezes sobe para "Regras fixas" no SKILL.md.
 - (Registrar aqui as palavras/min reais de cada narração recebida e ajustar a meta de palavras.)
 
 ## Bancos de imagens
-- 2026-12-11 | Pexels responde, mas precisa da chave de API do usuário.
+- 2026-12-11 | Pexels funcionando: a chave fica nos "Network secrets" do ambiente, no cabeçalho `Authorization` SEM a palavra "Bearer" (com Bearer o Pexels responde "Invalid API key"). Não precisa de variável PEXELS_API_KEY.
+- 2026-12-11 | Pexels devolve muito vídeo vertical de celular → buscar com orientation=landscape e descartar arquivo mais alto que largo.
 - 2026-12-11 | Wikimedia Commons às vezes recusa o servidor na nuvem (429); esperar e tentar de novo funcionou.
 - 2026-12-11 | Pixabay bloqueia robôs; Mixkit, NASA, NASA SVS, iNaturalist, Archive.org, Incompetech funcionam.
 - 2026-12-11 | Mixkit: a busca só funciona por palavra-chave única em inglês (página /free-stock-video/<palavra>/).

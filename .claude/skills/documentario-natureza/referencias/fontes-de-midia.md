@@ -4,7 +4,7 @@ Situação testada no servidor na nuvem em **11/12/2026**. Atualize esta tabela 
 
 | Fonte | O que tem | Licença | Situação | Como |
 |---|---|---|---|---|
-| **Pexels** | maior acervo de vídeo de natureza em 4K/1080p | Pexels License (uso livre, sem crédito obrigatório; damos crédito mesmo assim) | **precisa da chave de API do usuário** | `buscar_midia.py --fontes pexels` (lê `PEXELS_API_KEY` ou a credencial salva no ambiente) |
+| **Pexels** | maior acervo de vídeo de natureza em 4K/1080p | Pexels License (uso livre, sem crédito obrigatório; damos crédito mesmo assim) | **funciona** (chave salva no ambiente da nuvem) | `buscar_midia.py --fontes pexels`; o script já filtra só vídeo horizontal, de 1280 px para cima, preferindo 1080p |
 | **Mixkit** | vídeo 1080p/4K curado, bom para paisagem, água, floresta, céu | Mixkit Free License | funciona | busca por uma palavra-chave em inglês (`waterfall`, `rainforest`, `desert`) |
 | **NASA Image and Video Library** | Terra vista do espaço, satélite, furacões, auroras, queimadas | domínio público | funciona | `--fontes nasa` |
 | **NASA SVS** | visualizações científicas: correntes, vapor d'água, nuvens, gelo, globo girando | domínio público (dar crédito) | funciona | `--fontes svs`, depois `--detalhar-svs ID` para os arquivos |

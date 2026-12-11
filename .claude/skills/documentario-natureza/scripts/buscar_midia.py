@@ -55,11 +55,13 @@ def pexels(q, tipo, n):
     key = os.environ.get("PEXELS_API_KEY", "")
     h = {"Authorization": key} if key else {}  # sem chave local, o proxy do ambiente injeta a credencial salva
     if tipo == "video":
-        d = get(f"https://api.pexels.com/videos/search?query={urllib.parse.quote(q)}&per_page={n}&size=medium", h)
+        d = get(f"https://api.pexels.com/videos/search?query={urllib.parse.quote(q)}&per_page={n}&orientation=landscape&size=medium", h)
         out = []
         for v in d.get("videos", []):
-            arqs = [f for f in v["video_files"] if f.get("width") and f["file_type"] == "video/mp4"]
-            arqs.sort(key=lambda f: abs(f["width"] - 1920))
+            # só horizontal (16:9); prefere o arquivo mais perto de 1920 de largura, sem ficar abaixo de 1280
+            arqs = [f for f in v["video_files"] if f.get("width") and f.get("height") and f["file_type"] == "video/mp4"
+                    and f["width"] > f["height"] and f["width"] >= 1280]
+            arqs.sort(key=lambda f: (f["width"] < 1920, abs(f["width"] - 1920)))
             if not arqs:
                 continue
             f = arqs[0]
@@ -68,7 +70,7 @@ def pexels(q, tipo, n):
                             duracao=v.get("duration"), licenca="Pexels License", autor=v["user"]["name"],
                             credito=f"{v['user']['name']} / Pexels"))
         return out
-    d = get(f"https://api.pexels.com/v1/search?query={urllib.parse.quote(q)}&per_page={n}", h)
+    d = get(f"https://api.pexels.com/v1/search?query={urllib.parse.quote(q)}&per_page={n}&orientation=landscape", h)
     return [dict(fonte="pexels", id=f"pexels-foto:{p['id']}", titulo=p.get("alt", ""), url=p["src"]["original"],
                  pagina=p["url"], largura=p["width"], altura=p["height"], duracao=None, licenca="Pexels License",
                  autor=p["photographer"], credito=f"{p['photographer']} / Pexels") for p in d.get("photos", [])]

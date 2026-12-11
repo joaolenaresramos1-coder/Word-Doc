@@ -149,7 +149,7 @@ família, escorpião, lagartos, emboscadas (10:09) → a noite no deserto (13:51
 ### Bancos de imagens (teste feito em 11/12/2026)
 | Fonte | Situação |
 |---|---|
-| **Pexels** | **precisa da sua chave de API** (grátis em pexels.com/api). Sem ela não consigo buscar no Pexels |
+| **Pexels** | **funciona** (sua chave está salva no ambiente da nuvem; só vídeos horizontais em 1080p ou mais) |
 | **Wikimedia Commons** | funciona, mas às vezes bloqueia o servidor na nuvem por excesso de acesso; o programa espera e tenta de novo |
 | Mixkit | funciona (vídeo 1080p/4K) |
 | NASA (imagens, vídeos e visualizações científicas) | funciona |
