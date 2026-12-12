@@ -65,3 +65,6 @@ Correção que aparecer duas vezes sobe para "Regras fixas" no SKILL.md.
 - 2026-12-11 | Lençóis Maranhenses | narração de 44,5 min; o usuário preferiu não gravar os 2 complementos → pausas
   de 30 s entre capítulos (só imagem e música) levaram a 50,5 min. 337 cenas de 10 s: 21% clipes do local (91 trechos
   de 48 clipes), 3% satélite NASA, o resto céu/chuva/mar revisado em 6 rodadas (~150 clipes bloqueados).
+- 2026-12-12 | Lençóis Maranhenses | final 1080p de 51,1 min, 3,7 GB, repetição 2,9% (aprovado na checagem; o que
+  sobrou são planos diferentes de areia branca que se parecem). 158 cinegrafistas do Pexels nos créditos.
+  O envio ao usuário recusou o arquivo inteiro (limite de 500 MiB, numa outra tentativa 400 MiB) → `dividir_para_envio.py`.

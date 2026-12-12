@@ -67,7 +67,9 @@ Pasta de cada vídeo: `producao/<slug>/` (fica fora do git; veja `.gitignore`).
 5. **Prévia**: `python3 scripts/montar_video.py producao/<slug>/edicao.json --previa`, confira quadros
    espalhados (extraia com ffmpeg e olhe), corrija.
 6. **Final**: rode sem `--previa`; depois `python3 scripts/checar_repeticao.py <video>`; envie ao usuário
-   com `descricao_youtube.txt` e o `.srt`.
+   com `descricao_youtube.txt`, `comentario_creditos.txt` e o `.srt`. O envio aceita no máximo 400–500 MiB por
+   arquivo e o vídeo de 50 min em 1080p tem ~3,7 GB: divida com `python3 scripts/dividir_para_envio.py <video>`
+   (sem recodificar, sem perder qualidade) e diga ao usuário para juntar as partes em ordem no editor dele.
 7. **Aprovado e baixado**: `python3 scripts/checar_repeticao.py --registrar producao/<slug>/edicao.json`,
    `bash scripts/limpar_producao.sh producao/<slug>`, atualize APRENDIZADOS.md e faça commit da skill.
 
