@@ -218,7 +218,7 @@ def main():
                 while pos < len(lista):
                     cand = lista[pos]
                     pos += 1
-                    if cand["id"] in usados or cand["id"] in hist or cand["id"].split("#")[0] in bloqueados \
+                    if cand["id"] in usados or cand["id"] in hist or cand["id"] in bloqueados or cand["id"].split("#")[0] in bloqueados \
                             or not (cand.get("url") or cand.get("arquivo_local")):
                         continue
                     desc = norm_url((cand.get("titulo") or "") + " " + (cand.get("pagina") or ""))

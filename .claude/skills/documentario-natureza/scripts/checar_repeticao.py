@@ -18,7 +18,7 @@ HIST = os.path.join(AQUI, "..", "historico_clipes.json")
 
 def medir(video, passo=2.0):
     tmp = tempfile.mkdtemp()
-    subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", f"fps=1/{passo},scale=64:36,format=gray",
+    subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", f"fps=1/{passo},crop=iw*0.7:ih*0.7,scale=64:36,format=gray",  # centro: a vinheta igualava tudo
                     os.path.join(tmp, "%05d.png")], check=True)
     fs = sorted(os.listdir(tmp))
     H, liso = [], []

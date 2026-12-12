@@ -44,6 +44,9 @@ Correção que aparecer duas vezes sobe para "Regras fixas" no SKILL.md.
   32961626=34786820, 32961639=34786828, 32961640=34786826, 32961629=34786883). O vídeo final saiu com o mesmo plano
   duas vezes e checar_repeticao.py reprovou (12,8%, mas a maior parte era falso alarme de tela preta e areia lisa).
   → scripts/achar_duplicatas.py antes de renderizar; checar_repeticao.py agora ignora quadros escuros e sem detalhe.
+- 2026-12-12 | A vinheta da gradação ("natural") escurece os cantos de todo quadro e enganava o checar_repeticao.py
+  (11% de "repetição" entre planos diferentes). → O hash agora usa só o centro (70%) do quadro. Trechos seguidos de um
+  voo de drone lento (pessoa sozinha na areia lisa) saem iguais: bloquear o trecho exato ("pexels:ID#1").
 - 2026-12-11 | Buscas "neutras" que mais trazem OUTRO lugar (não usar quando a regra é só do local): "desert lagoon",
   "sand dunes sky/drone", "white sand dunes aerial", "turquoise lagoon" (Mediterrâneo), "crystal clear water" e
   "underwater sand" (recife, pedras, piscina), "waves crashing shore" (costões de pedra), "dune vegetation" (cercas,
