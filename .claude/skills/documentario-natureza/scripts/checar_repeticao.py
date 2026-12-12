@@ -21,10 +21,12 @@ def medir(video, passo=2.0):
     subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", f"fps=1/{passo},scale=64:36,format=gray",
                     os.path.join(tmp, "%05d.png")], check=True)
     fs = sorted(os.listdir(tmp))
-    H = []
+    H, liso = [], []
     for f in fs:
         a = np.asarray(Image.open(os.path.join(tmp, f)).convert("L").resize((17, 16)), dtype=np.int16)
         H.append((a[:, 1:] > a[:, :-1]).flatten())
+        # quadro escuro (fade) ou sem detalhe (céu liso, areia branca lisa): o hash não distingue, não conta
+        liso.append(a.mean() < 25 or np.abs(a[:, 1:] - a[:, :-1]).mean() < 2.5)
         os.remove(os.path.join(tmp, f))
     os.rmdir(tmp)
     H = np.array(H)
@@ -32,8 +34,9 @@ def medir(video, passo=2.0):
     dist = (H[:, None, :] != H[None, :, :]).sum(-1)
     idx = np.arange(n)
     longe = np.abs(idx[:, None] - idx[None, :]) * passo >= 30
+    ok = ~np.array(liso)
+    longe = longe & ok[:, None] & ok[None, :]
     rep = ((dist <= 20) & longe).any(1)
-    # descarta quadros quase pretos/uniformes (fades, título sobre preto)
     pct = 100 * rep.sum() / max(n, 1)
     print(f"{n} amostras, {rep.sum()} repetidas ({pct:.1f}%)")
     for i in np.where(rep)[0][:15]:

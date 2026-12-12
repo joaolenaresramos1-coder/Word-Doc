@@ -60,6 +60,8 @@ Pasta de cada vídeo: `producao/<slug>/` (fica fora do git; veja `.gitignore`).
    que o planejador reveza a cada cena. Peça ao usuário, logo no início, os vídeos do lugar que o servidor não baixa.
    Depois revise as miniaturas (`scripts/revisar_clipes.py`) e bloqueie o que não for do lugar; repita até a
    rodada não trazer clipe novo reprovado (revise só as cenas novas de cada rodada).
+   Antes da versão final rode `scripts/achar_duplicatas.py producao/<slug>/edicao.json`: o mesmo autor às vezes
+   publica a mesma filmagem duas vezes com ids diferentes.
 4. **Trilha**: 3–5 faixas ambientes, sem batida, de licença livre (veja `referencias/fontes-de-midia.md`),
    trocando a cada capítulo ou dois. Crédito na descrição.
 5. **Prévia**: `python3 scripts/montar_video.py producao/<slug>/edicao.json --previa`, confira quadros

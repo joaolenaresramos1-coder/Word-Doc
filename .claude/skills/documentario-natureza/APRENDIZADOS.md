@@ -40,6 +40,10 @@ Correção que aparecer duas vezes sobe para "Regras fixas" no SKILL.md.
   Pixabay: a API aceita a chave só na URL, e o formulário seguro de credenciais só injeta cabeçalho → não dá para usar
   sem expor a chave. → Cortar cada clipe local em vários trechos (scripts/pedacos_locais.py) e pedir ao usuário os
   vídeos do Commons logo no início da produção, antes de gravar a narração.
+- 2026-12-12 | Pexels: Victor Silva publicou as mesmas filmagens dos Lençóis duas vezes (séries 32961xxx e 34786xxx:
+  32961626=34786820, 32961639=34786828, 32961640=34786826, 32961629=34786883). O vídeo final saiu com o mesmo plano
+  duas vezes e checar_repeticao.py reprovou (12,8%, mas a maior parte era falso alarme de tela preta e areia lisa).
+  → scripts/achar_duplicatas.py antes de renderizar; checar_repeticao.py agora ignora quadros escuros e sem detalhe.
 - 2026-12-11 | Buscas "neutras" que mais trazem OUTRO lugar (não usar quando a regra é só do local): "desert lagoon",
   "sand dunes sky/drone", "white sand dunes aerial", "turquoise lagoon" (Mediterrâneo), "crystal clear water" e
   "underwater sand" (recife, pedras, piscina), "waves crashing shore" (costões de pedra), "dune vegetation" (cercas,
